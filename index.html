@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="PALETTE - Explore, gere e analise combinações de cores."
+    >
+
+    <meta name="theme-color" content="#0b0d12">
+
+    <title>PALETTE | Explorador de Cores</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#conteudo">
+        Pular para o conteúdo
+    </a>
+
+    <header class="cabecalho">
+        <div class="container cabecalho-conteudo">
+            <a class="marca" href="#" aria-label="PALETTE - Página inicial">
+                <span class="marca-simbolo" aria-hidden="true">◈</span>
+                <span>PALETTE</span>
+            </a>
+
+            <button
+                class="botao-tema"
+                id="botao-tema"
+                type="button"
+                aria-label="Ativar tema claro"
+                aria-pressed="false"
+            >
+                <span id="icone-tema" aria-hidden="true">☀</span>
+            </button>
+        </div>
+    </header>
+
+    <main id="conteudo" class="container principal">
+        <section class="apresentacao" aria-labelledby="titulo-principal">
+            <span class="etiqueta">EXPLORADOR DE CORES</span>
+
+            <h1 id="titulo-principal">
+                Explore novas<br>
+                <span>combinações.</span>
+            </h1>
+
+            <p>
+                Gere paletas, descubra cores e analise combinações
+                de maneira simples e rápida.
+            </p>
+        </section>
+
+        <section class="secao-paleta" aria-labelledby="titulo-paleta">
+            <div class="secao-cabecalho">
+                <div>
+                    <h2 id="titulo-paleta">Sua paleta</h2>
+                    <p>Uma combinação de cinco cores.</p>
+                </div>
+
+                <button
+                    class="botao botao-principal"
+                    id="botao-gerar"
+                    type="button"
+                >
+                    <span aria-hidden="true">↻</span>
+                    Gerar paleta
+                </button>
+            </div>
+
+            <div
+                class="grade-cores"
+                id="grade-cores"
+                aria-label="Cores da paleta atual"
+            >
+                <p class="mensagem-inicial">
+                    Preparando sua paleta...
+                </p>
+            </div>
+
+            <p class="dica">
+                Selecione uma nova combinação sempre que desejar.
+            </p>
+
+            <p
+                class="mensagem-status"
+                id="mensagem-status"
+                role="status"
+                aria-live="polite"
+            ></p>
+        </section>
+
+        <section class="secao-contraste" aria-labelledby="titulo-contraste">
+            <div class="secao-cabecalho">
+                <div>
+                    <h2 id="titulo-contraste">Análise de contraste</h2>
+                    <p>Verifique a diferença entre duas cores.</p>
+                </div>
+            </div>
+
+            <div class="painel-contraste">
+                <div class="campos-contraste">
+                    <div class="campo">
+                        <label for="cor-primeira">Primeira cor</label>
+                        <select id="cor-primeira">
+                            <option value="0">Cor 1</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="cor-segunda">Segunda cor</label>
+                        <select id="cor-segunda">
+                            <option value="1">Cor 2</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="resultado-contraste" aria-live="polite">
+                    <div class="resultado-valor">
+                        <span class="resultado-legenda">
+                            Relação de contraste
+                        </span>
+
+                        <strong id="valor-contraste">—</strong>
+                    </div>
+
+                    <div class="resultado-classificacao">
+                        <span
+                            class="indicador-contraste"
+                            id="indicador-contraste"
+                            aria-hidden="true"
+                        ></span>
+
+                        <strong id="classificacao-contraste">
+                            Aguardando análise
+                        </strong>
+                    </div>
+                </div>
+
+                <div class="informacao-contraste">
+                    <p>
+                        <strong>Referência WCAG:</strong>
+                        contraste mínimo de 4,5:1 para textos comuns
+                        e 3:1 para textos grandes.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="secao-informacoes" aria-labelledby="titulo-informacoes">
+            <h2 id="titulo-informacoes">Sobre as cores</h2>
+
+            <div class="informacoes-grade">
+                <article class="informacao-card">
+                    <span class="informacao-simbolo" aria-hidden="true">#</span>
+                    <h3>HEX</h3>
+                    <p>
+                        Código hexadecimal que identifica uma cor
+                        por meio de seis caracteres.
+                    </p>
+                </article>
+
+                <article class="informacao-card">
+                    <span class="informacao-simbolo" aria-hidden="true">RGB</span>
+                    <h3>RGB</h3>
+                    <p>
+                        Representação da cor pela intensidade
+                        de vermelho, verde e azul.
+                    </p>
+                </article>
+
+                <article class="informacao-card">
+                    <span class="informacao-simbolo" aria-hidden="true">HSL</span>
+                    <h3>HSL</h3>
+                    <p>
+                        Representação baseada em tonalidade,
+                        saturação e luminosidade.
+                    </p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="container rodape-conteudo">
+            <span>PALETTE © 2026</span>
+            <span>Explore. Combine. Crie.</span>
+        </div>
+    </footer>
+</body>
+</html>
