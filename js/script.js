@@ -10,14 +10,20 @@ const seletorPrimeiraCor = document.getElementById("cor-primeira");
 const seletorSegundaCor = document.getElementById("cor-segunda");
 
 const valorContraste = document.getElementById("valor-contraste");
+
 const classificacaoContraste = document.getElementById(
     "classificacao-contraste"
 );
+
 const indicadorContraste = document.getElementById(
     "indicador-contraste"
 );
 
+const iconeTema = document.getElementById("icone-tema");
+const metaTema = document.querySelector('meta[name="theme-color"]');
+
 const cores = [];
+
 let temporizadorMensagem;
 
 /* Geração de cores */
@@ -249,7 +255,7 @@ async function copiarTexto(texto) {
             await navigator.clipboard.writeText(texto);
             return true;
         } catch (erro) {
-            // Tenta o método alternativo abaixo.
+            // Utiliza o método alternativo abaixo.
         }
     }
 
@@ -311,18 +317,15 @@ function gerarPaleta() {
     }
 
     exibirPaleta();
+
     mostrarMensagem("Uma nova paleta foi gerada.");
 }
 
 /* Tema claro e escuro */
 
-function alternarTema() {
-    const temaAtual = document.documentElement.dataset.theme;
-    const novoTema = temaAtual === "dark" ? "light" : "dark";
-
-    document.documentElement.dataset.theme = novoTema;
-
-    const temaClaroAtivo = novoTema === "light";
+function atualizarTema() {
+    const temaClaroAtivo =
+        document.documentElement.dataset.theme === "light";
 
     botaoTema.setAttribute(
         "aria-pressed",
@@ -336,15 +339,23 @@ function alternarTema() {
             : "Ativar tema claro"
     );
 
-    document.getElementById("icone-tema").textContent =
-        temaClaroAtivo ? "☾" : "☀";
+    iconeTema.textContent = temaClaroAtivo ? "☾" : "☀";
 
-    const metaTema = document.querySelector('meta[name="theme-color"]');
+    if (metaTema) {
+        metaTema.setAttribute(
+            "content",
+            temaClaroAtivo ? "#f5f7f8" : "#0b1014"
+        );
+    }
+}
 
-    metaTema.setAttribute(
-        "content",
-        temaClaroAtivo ? "#f5f5f8" : "#0b0d12"
-    );
+function alternarTema() {
+    const temaAtual = document.documentElement.dataset.theme;
+
+    document.documentElement.dataset.theme =
+        temaAtual === "dark" ? "light" : "dark";
+
+    atualizarTema();
 }
 
 /* Eventos */
@@ -352,9 +363,17 @@ function alternarTema() {
 botaoGerar.addEventListener("click", gerarPaleta);
 botaoTema.addEventListener("click", alternarTema);
 
-seletorPrimeiraCor.addEventListener("change", analisarContraste);
-seletorSegundaCor.addEventListener("change", analisarContraste);
+seletorPrimeiraCor.addEventListener(
+    "change",
+    analisarContraste
+);
+
+seletorSegundaCor.addEventListener(
+    "change",
+    analisarContraste
+);
 
 /* Inicialização */
 
+atualizarTema();
 gerarPaleta();
